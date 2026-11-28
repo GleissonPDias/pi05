@@ -255,7 +255,8 @@ export function Privacidade() {
       </Section>
       <Section title="4. Onde os dados ficam">
         <p>
-          Os dados ficam no Supabase (login e banco de dados) e a API do sistema fica hospedada no Render. O acesso é
+          Os dados ficam no Supabase (login e banco de dados), as telas são publicadas no Vercel e a API do sistema fica
+          hospedada no Render. O acesso é
           protegido por login, senha e permissões, com conexão criptografada (HTTPS). Cada oficina só enxerga os próprios
           dados.
         </p>
