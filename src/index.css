@@ -68,6 +68,45 @@
 }
 
 /*
+ * Alto contraste (botão "Contraste" no login, no cadastro e na Central de Ajuda).
+ * Escurece os cinzas de texto e de borda, reforça o foco e sublinha os links.
+ * O painel escuro da marca e o menu lateral mantêm as próprias cores claras.
+ */
+html.alto-contraste {
+  --color-page: #ffffff;
+  --color-slate-200: #94a3b8;
+  --color-slate-400: #334155;
+  --color-slate-500: #1e293b;
+  --color-slate-600: #0f172a;
+  --color-slate-700: #020617;
+  --color-blue-600: #1d4ed8;
+  --color-blue-700: #1e3a8a;
+  --color-blue-50: #dbeafe;
+}
+/* Links dentro de textos ficam sublinhados (menus e botões mantêm o visual) */
+html.alto-contraste :is(p, dd) a {
+  text-decoration: underline;
+}
+/* Exemplo do campo continua claramente diferente do valor digitado */
+html.alto-contraste ::placeholder {
+  color: #64748b;
+  font-style: italic;
+}
+html.alto-contraste :focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+html.alto-contraste .auth-brand,
+html.alto-contraste .auth-footer,
+html.alto-contraste #menu-lateral {
+  --color-slate-200: #f1f5f9;
+  --color-slate-300: #ffffff;
+  --color-slate-400: #e2e8f0;
+  --color-slate-600: #64748b;
+  --color-slate-700: #334155;
+}
+
+/*
  * Impressão da ficha do veículo: quando o botão "Imprimir" é usado, o JavaScript
  * coloca a classe "printing-dialog" no <body>. Assim sai no papel só o pop-up.
  */

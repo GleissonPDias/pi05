@@ -14,20 +14,17 @@ import {
   SearchXIcon,
   SendIcon,
 } from "lucide-react";
+import AccessibilityBar from "../../components/AccessibilityBar";
+import LegalModal from "../../components/legal/LegalModal";
 import Button from "../../components/ui/Button";
 import { buttonClassName } from "../../components/ui/buttonStyles";
 import Card from "../../components/ui/Card";
 import SelectField from "../../components/ui/SelectField";
 import TextAreaField from "../../components/ui/TextAreaField";
+import { SUPPORT } from "../../config/support";
 import { useAuth } from "../../hooks/useAuth";
 import { cn } from "../../utils/cn";
 
-const SUPPORT = {
-  whatsapp: "5511978264990",
-  whatsappLabel: "(11) 97826-4990",
-  email: "gleisson.gpd10@gmail.com",
-  hours: "Segunda a sexta, das 8h às 18h",
-};
 
 /** Passo a passo das tarefas mais comuns (mostra só os módulos liberados ao usuário). */
 const GUIDES = [
@@ -174,6 +171,7 @@ export default function Ajuda() {
   const [modulo, setModulo] = useState("Dashboard");
   const [descricao, setDescricao] = useState("");
   const [erro, setErro] = useState("");
+  const [legalDoc, setLegalDoc] = useState(null);
 
   const guides = GUIDES.filter((guide) => !hasPermission || hasPermission(guide.module));
   const faq = useMemo(() => {
@@ -385,6 +383,29 @@ export default function Ajuda() {
               </div>
             </dl>
           </Card>
+
+          <Card className="flex flex-col gap-3">
+            <h2 className="text-base font-bold text-slate-900">Acessibilidade e documentos</h2>
+            <p className="text-xs text-slate-600">Ajuste o tamanho do texto e o contraste. A escolha vale para todas as telas.</p>
+            <AccessibilityBar showLabel={false} />
+            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-200 pt-3 text-xs">
+              {[
+                ["acessibilidade", "Acessibilidade"],
+                ["termos", "Termos de Uso"],
+                ["privacidade", "Privacidade e LGPD"],
+              ].map(([key, label]) => (
+                <li key={key}>
+                  <button
+                    type="button"
+                    onClick={() => setLegalDoc(key)}
+                    className="rounded font-semibold text-blue-700 underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  >
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </Card>
         </div>
       </div>
 
@@ -451,6 +472,7 @@ export default function Ajuda() {
           </Button>
         </div>
       </Card>
+      {legalDoc && <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />}
     </div>
   );
 }

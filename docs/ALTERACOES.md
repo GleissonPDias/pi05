@@ -1,5 +1,15 @@
 # Changelog — Front-end (integração com a API)
 
+## Login, cadastro, acessibilidade e documentos legais
+
+- **Login e Cadastro** com novo layout (`components/auth/AuthLayout.jsx`): painel da marca com o que o sistema realmente oferece, área do formulário com barra de acessibilidade e link de suporte, e rodapé com Acessibilidade, Termos de Uso, Privacidade e LGPD e Suporte.
+  - Login: ícones nos campos, mensagens de erro por campo, "Lembrar meu e-mail neste computador", "Esqueceu a senha?" (explica quem redefine a senha: administrador em Equipe ou suporte) e link "Ir para o formulário" para quem navega pelo teclado.
+  - Cadastro: aceite obrigatório dos Termos de Uso e da Política de Privacidade (com botão "Li e concordo" dentro do documento).
+- **Acessibilidade** (`utils/accessibility.js`, `components/AccessibilityBar.jsx`): botões A− / A+ (87,5% a 137,5%) e modo Contraste. A escolha vale para o sistema todo, é aplicada antes da primeira tela (`main.jsx`) e fica salva no navegador. Também disponível na Central de Ajuda.
+- **Documentos** (`components/legal/`): Termos de Uso, Política de Privacidade (LGPD) e Declaração de Acessibilidade, abertos em pop-up no login, no cadastro e na Central de Ajuda.
+- `TextField` aceita `leading` (ícone dentro do campo, à esquerda).
+- Canais de suporte centralizados em `config/support.js`.
+
 ## Padronização de Agenda, Financeiro e Ajuda + central de notificações
 
 - **Financeiro** no padrão das demais telas: indicadores (a receber, a pagar, saldo previsto e vencidos), abas "A receber / A pagar" com contadores, busca, filtro de vencimento, chips de situação (incluindo "Vencidos"), exportação CSV, paginação, tabela no desktop e cards no celular.

@@ -1,13 +1,10 @@
-import logo from "../../assets/brand/logo-salvo.png";
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import {
-  CheckCircle2Icon,
-  EyeIcon,
-  EyeOffIcon,
-  UserPlusIcon,
-} from "lucide-react";
+import { CheckCircle2Icon, EyeIcon, EyeOffIcon, UserPlusIcon } from "lucide-react";
+import logo from "../../assets/brand/logo-salvo.png";
+import AuthLayout from "../../components/auth/AuthLayout";
 import Button from "../../components/ui/Button";
+import Checkbox from "../../components/ui/Checkbox";
 import TextField from "../../components/ui/TextField";
 import { useAuth } from "../../hooks/useAuth";
 import { maskCpfCnpj, maskPhone } from "../../utils/masks";
@@ -24,6 +21,7 @@ function Register() {
   const [telefone, setTelefone] = useState("");
   const [cnpj, setCnpj] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [accepted, setAccepted] = useState(false);
   const [error, setError] = useState("");
   const [errors, setErrors] = useState({});
   const [successMessage, setSuccessMessage] = useState("");
@@ -43,6 +41,7 @@ function Register() {
     else if (password.length < 6) found.password = "A senha deve ter no mínimo 6 caracteres.";
     if (telefone.trim() && !isValidPhone(telefone)) found.telefone = "Informe um telefone com DDD.";
     if (cnpj.trim() && !isValidCpfCnpj(cnpj)) found.cnpj = "Informe um CPF/CNPJ válido.";
+    if (!accepted) found.accepted = "Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.";
     return found;
   };
 
@@ -84,40 +83,19 @@ function Register() {
   };
 
   return (
-    <div className="grid min-h-screen bg-page lg:grid-cols-2">
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-10 text-white lg:flex">
-        <div className="absolute -right-24 -top-24 size-80 rounded-full bg-blue-600/30 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 size-80 rounded-full bg-emerald-500/20 blur-3xl" />
-
-        <img src={logo} alt="Salvô — Gestão para oficina" className="relative h-24 w-auto self-start" />
-
-        <div className="relative max-w-md space-y-4">
-          <h1 className="text-3xl font-black leading-tight">
-            Comece a gerenciar sua oficina mecânica agora.
-          </h1>
-          <p className="text-sm leading-relaxed text-slate-300">
-            Crie a conta da sua oficina em poucos minutos. Tenha controle completo de ordens de serviço,
-            clientes, veículos, catálogo de peças e serviços.
-          </p>
-          <ul className="space-y-2 text-sm text-slate-200">
-            <li>✓ Acesso imediato à sua oficina exclusiva</li>
-            <li>✓ Cadastro ágil de ordens de serviço e clientes</li>
-            <li>✓ Controle de orçamentos e estoque</li>
-          </ul>
-        </div>
-
-        <p className="relative text-xs text-slate-400">Salvô · Gestão automotiva para oficinas mecânicas</p>
-      </div>
-
-      <div className="flex items-center justify-center p-6 sm:p-10">
+    <AuthLayout
+      headline="Comece a organizar sua oficina hoje."
+      description="Crie a conta da oficina, cadastre a equipe e tenha OS, orçamentos, agenda, estoque e financeiro no mesmo lugar."
+    >
+      {({ openDoc }) => (
         <div className="w-full max-w-md">
           <div className="mb-6 inline-flex rounded-2xl bg-sidebar px-4 py-3 lg:hidden">
-            <img src={logo} alt="Salvô — Gestão para oficina" className="h-14 w-auto" />
+            <img src={logo} alt="Salvô — Gestão para oficina" className="h-12 w-auto" />
           </div>
 
-          <h2 className="text-2xl font-black text-slate-900">Cadastre sua oficina</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Preencha os dados abaixo para criar sua conta no sistema.
+          <h2 className="text-3xl font-black tracking-tight text-slate-900">Cadastre sua oficina</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Preencha os dados abaixo. Você será o administrador e poderá cadastrar a equipe depois.
           </p>
 
           {successMessage ? (
@@ -135,7 +113,7 @@ function Register() {
               </Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form noValidate onSubmit={handleSubmit} className="mt-6 space-y-4">
               <TextField
                 label="Nome da Oficina"
                 type="text"
@@ -212,6 +190,42 @@ function Register() {
                 }
               />
 
+              <div>
+                <Checkbox
+                  checked={accepted}
+                  onChange={(event) => {
+                    setAccepted(event.target.checked);
+                    setErrors((current) => ({ ...current, accepted: undefined }));
+                  }}
+                  aria-invalid={errors.accepted ? true : undefined}
+                  aria-describedby={errors.accepted ? "aceite-erro" : undefined}
+                  className="text-sm"
+                >
+                  Li e aceito os{" "}
+                  <button
+                    type="button"
+                    onClick={() => openDoc("termos", { onAccept: () => setAccepted(true) })}
+                    className="rounded font-semibold text-blue-700 underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  >
+                    Termos de Uso
+                  </button>{" "}
+                  e a{" "}
+                  <button
+                    type="button"
+                    onClick={() => openDoc("privacidade", { onAccept: () => setAccepted(true) })}
+                    className="rounded font-semibold text-blue-700 underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  >
+                    Política de Privacidade
+                  </button>
+                  .
+                </Checkbox>
+                {errors.accepted && (
+                  <p id="aceite-erro" role="alert" className="mt-1 text-xs font-medium text-red-600">
+                    {errors.accepted}
+                  </p>
+                )}
+              </div>
+
               {error && (
                 <p
                   role="alert"
@@ -232,18 +246,15 @@ function Register() {
             </form>
           )}
 
-          <div className="mt-6 text-center text-xs text-slate-500">
+          <p className="mt-8 border-t border-slate-200 pt-6 text-center text-sm text-slate-700">
             Já tem uma oficina cadastrada?{" "}
-            <Link
-              to="/login"
-              className="font-semibold text-blue-600 hover:text-blue-700 underline"
-            >
+            <Link to="/login" className="font-bold text-blue-700 underline-offset-4 hover:underline">
               Fazer login
             </Link>
-          </div>
+          </p>
         </div>
-      </div>
-    </div>
+      )}
+    </AuthLayout>
   );
 }
 

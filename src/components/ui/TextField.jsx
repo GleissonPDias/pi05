@@ -9,6 +9,7 @@ import { fieldClassName } from "./fieldStyles";
  * Props extras (name, value, onChange, type, placeholder, maxLength,
  * inputMode, disabled, autoComplete...) vão direto para o <input>.
  * - labelAddon: elemento à direita do rótulo (ex.: selo "WhatsApp")
+ * - leading: ícone dentro do campo, à esquerda (ex.: envelope no e-mail)
  * - trailing: elemento dentro do campo, à direita (ex.: ícone de check)
  * - hint: texto de ajuda abaixo do campo (some quando há erro)
  * - inputClassName: classes extras aplicadas no <input> (ex.: "font-mono")
@@ -19,6 +20,7 @@ function TextField({
   error,
   hint,
   labelAddon,
+  leading: Leading,
   trailing,
   className,
   inputClassName,
@@ -44,12 +46,18 @@ function TextField({
       </div>
 
       <div className="relative">
+        {Leading && (
+          <Leading
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500"
+          />
+        )}
         <input
           id={id}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={hasMessage ? messageId : undefined}
-          className={cn(fieldClassName(Boolean(error)), trailing && "pr-10", inputClassName)}
+          className={cn(fieldClassName(Boolean(error)), Leading && "pl-10", trailing && "pr-10", inputClassName)}
           {...inputProps}
         />
         {trailing && (
