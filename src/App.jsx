@@ -1,5 +1,6 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 import ApiFeedback from "./components/ApiFeedback";
+import ConsentBanner from "./components/ConsentBanner";
 import RequireAdmin from "./components/RequireAdmin";
 import RequireAuth from "./components/RequireAuth";
 import RequirePermission from "./components/RequirePermission";
@@ -53,6 +54,7 @@ function App() {
   return (
     <>
       <ApiFeedback />
+      <ConsentBanner />
       <Routes>
         {/* Login e Cadastro ficam fora do AppProviders: nenhuma chamada autenticada antes da sessão. */}
         <Route path="/login" element={<Login />} />

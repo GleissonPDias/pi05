@@ -6,6 +6,8 @@
  * contraste liga a classe `alto-contraste` (cores definidas no index.css).
  */
 
+import { allowsPreferences } from "./consent";
+
 const KEY = "salvo.acessibilidade.v1";
 
 /** Escalas disponíveis para o texto (100% = padrão). */
@@ -35,7 +37,8 @@ export function applyAccessibility(prefs) {
 export function saveAccessibility(prefs) {
   applyAccessibility(prefs);
   try {
-    localStorage.setItem(KEY, JSON.stringify(prefs));
+    // Com "Só o essencial", a preferência vale só até recarregar a página.
+    if (allowsPreferences()) localStorage.setItem(KEY, JSON.stringify(prefs));
   } catch {
     // Sem armazenamento (modo privado): a preferência vale só até recarregar.
   }

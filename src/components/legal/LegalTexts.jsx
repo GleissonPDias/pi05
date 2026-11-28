@@ -1,4 +1,5 @@
 import { SUPPORT } from "../../config/support";
+import { resetConsent } from "../../utils/consent";
 
 /**
  * Textos legais: Termos de Uso, Política de Privacidade (LGPD) e Declaração de
@@ -142,7 +143,8 @@ export function Termos() {
           Para funcionar, o Salvô guarda no navegador a sessão de acesso, as preferências de acessibilidade, o e-mail
           lembrado (se você marcar a opção), os avisos já lidos e alguns dados complementares ainda não enviados ao
           servidor, como rascunhos de cadastro. Por enquanto, a foto do veículo não é enviada ao servidor e vale só neste
-          navegador. Limpar os dados do site apaga essas informações.
+          navegador. Limpar os dados do site apaga essas informações. As preferências só são guardadas se você permitir na
+          faixa de privacidade (veja a Política de Privacidade).
         </p>
       </Section>
 
@@ -264,8 +266,32 @@ export function Privacidade() {
         <p>
           No seu navegador ficam a sessão de acesso, as preferências de acessibilidade, o e-mail lembrado (se você marcar a
           opção), os avisos já lidos e dados complementares ainda não enviados ao servidor, como rascunhos de cadastro e a
-          foto do veículo. Não usamos cookies de publicidade. Em computador compartilhado, saia da conta e limpe os dados do
-          site.
+          foto do veículo. Em computador compartilhado, saia da conta e limpe os dados do site.
+        </p>
+      </Section>
+      <Section title="4.1. Cookies e suas preferências">
+        <p>
+          O Salvô não usa cookies de publicidade nem de rastreamento. Na primeira visita, uma faixa pergunta o que pode ser
+          guardado no navegador:
+        </p>
+        <ul className={list}>
+          <li>
+            <strong>Só o essencial:</strong> apenas a sessão de acesso e os dados ainda não enviados ao servidor. Tamanho do
+            texto, contraste e avisos lidos valem só até recarregar a página.
+          </li>
+          <li>
+            <strong>Aceitar e continuar:</strong> também guarda essas preferências, para você não precisar escolher de novo.
+          </li>
+        </ul>
+        <p>
+          A escolha fica registrada com a data e pode ser mudada quando quiser.{" "}
+          <button
+            type="button"
+            onClick={resetConsent}
+            className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            Rever minha escolha
+          </button>
         </p>
       </Section>
       <Section title="5. Por quanto tempo">

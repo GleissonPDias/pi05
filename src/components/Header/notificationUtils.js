@@ -1,6 +1,7 @@
 import { displayStatus, quoteTitle, quoteTotals } from "../../pages/Orcamentos/quoteUtils";
 import { formatBRL } from "../../utils/format";
 import { formatTimeAgo } from "../../utils/dates";
+import { allowsPreferences } from "../../utils/consent";
 
 /**
  * Avisos do sino de notificações, montados a partir dos dados da oficina:
@@ -177,6 +178,8 @@ export function loadReadIds() {
 
 export function saveReadIds(ids) {
   try {
+    // Com "Só o essencial", o estado de lido vale só nesta sessão.
+    if (!allowsPreferences()) return;
     localStorage.setItem(READ_KEY, JSON.stringify([...ids].slice(-MAX_READ)));
   } catch {
     // Sem armazenamento (modo privado): o estado de lido vale só nesta sessão.
