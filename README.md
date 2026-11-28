@@ -495,6 +495,9 @@ Confirme que a API está no ar (`/actuator/health`), que `VITE_API_URL` aponta p
 **"Não foi possível conectar à API"**
 O back-end pode estar dormindo (Render free) ou fora do ar. Aguarde alguns segundos e tente novamente, ou use o **modo demonstração** na tela de login.
 
+**404 NOT_FOUND ao recarregar (F5) uma página no Vercel**
+O React Router resolve as rotas no navegador; sem regra no servidor, o Vercel procura um arquivo `/clientes` e não acha. O `vercel.json` na raiz reescreve todas as rotas para `index.html`. Não apague esse arquivo.
+
 **Sessão expira e volta ao login**
 É o comportamento esperado: ao receber `401`, o front limpa a sessão. Faça login novamente.
 
