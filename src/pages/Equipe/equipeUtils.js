@@ -63,6 +63,7 @@ export function emptyMember() {
     password: "",
     profile: "FUNCIONARIO",
     permissions: [],
+    commission: 0,
   };
 }
 
@@ -91,7 +92,7 @@ export function createUsuarioPayload(values) {
     telefone: values.phone.trim() || null,
     especialidades: values.specialties.trim() ? values.specialties.trim().toUpperCase() : null,
     lider: Boolean(values.lead),
-    comissaoPercentual: 0,
+    comissaoPercentual: Number(values.commission || 0),
     corAgenda: null,
     executaOs: Boolean(values.executesOrders),
     perfil: isAdmin ? "ADMIN" : "FUNCIONARIO",
@@ -109,7 +110,7 @@ export function updateUsuarioPayload(values) {
     telefone: values.phone.trim() || null,
     especialidades: values.specialties.trim() || null,
     lider: Boolean(values.lead),
-    comissaoPercentual: 0,
+    comissaoPercentual: Number(values.commission || 0),
     corAgenda: null,
     executaOs: Boolean(values.executesOrders),
     perfil: isAdmin ? "ADMIN" : "FUNCIONARIO",
@@ -134,6 +135,13 @@ export function validateMember(values, { isEdit = false } = {}) {
 
   if (!isEdit && values.password.trim() && values.password.trim().length < 8) {
     errors.password = "A senha inicial deve ter pelo menos 8 caracteres.";
+  }
+
+  const commission = Number(values.commission);
+  if (values.commission !== "" && values.commission !== null && values.commission !== undefined) {
+    if (Number.isNaN(commission) || commission < 0 || commission > 100) {
+      errors.commission = "Informe uma comissão entre 0 e 100.";
+    }
   }
 
   return errors;

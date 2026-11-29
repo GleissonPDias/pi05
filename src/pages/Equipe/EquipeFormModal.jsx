@@ -176,6 +176,19 @@ function EquipeFormModal({ member, isDemo, onSubmit, onClose }) {
                   hint="Aparece no cartão do mecânico e no seletor da OS."
                   {...bind("specialties")}
                 />
+                <TextField
+                  label="Comissão (%)"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  inputMode="decimal"
+                  placeholder="Ex.: 5"
+                  hint="Percentual aplicado sobre o total da OS para cálculo da comissão do mecânico."
+                  error={errors.commission}
+                  value={values.commission ?? 0}
+                  onChange={(event) => setField("commission", event.target.value)}
+                />
               </div>
             </Section>
 

@@ -856,6 +856,7 @@ export function mapMecanico(dto, index = 0) {
     email: dto.email ?? "",
     phone: dto.telefone ?? "",
     lead,
+    commission: Number(dto.comissaoPercentual ?? 0),
     apiId: dto.id ?? null,
   };
 }

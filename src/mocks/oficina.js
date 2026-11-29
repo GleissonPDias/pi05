@@ -14,10 +14,10 @@ export const BOXES = [
 
 /** Mecânicos e consultores. `lead: true` = mecânico líder (valida diagnósticos). */
 export const MECHANICS = [
-  { id: "MEC-01", name: "Rafael Sampaio", role: "Mecânico Líder", specialty: "Motor e freios", lead: true },
-  { id: "MEC-02", name: "Marcos Teixeira", role: "Mecânico", specialty: "Suspensão e alinhamento" },
-  { id: "MEC-03", name: "Diego Almeida", role: "Mecânico", specialty: "Diesel e transmissão" },
-  { id: "MEC-04", name: "Lucas Andrade", role: "Eletricista", specialty: "Elétrica e injeção eletrônica" },
+  { id: "MEC-01", name: "Rafael Sampaio", role: "Mecânico Líder", specialty: "Motor e freios", lead: true, commission: 5 },
+  { id: "MEC-02", name: "Marcos Teixeira", role: "Mecânico", specialty: "Suspensão e alinhamento", commission: 4 },
+  { id: "MEC-03", name: "Diego Almeida", role: "Mecânico", specialty: "Diesel e transmissão", commission: 4.5 },
+  { id: "MEC-04", name: "Lucas Andrade", role: "Eletricista", specialty: "Elétrica e injeção eletrônica", commission: 3.5 },
 ];
 
 /** Consultores (vendedores) que emitem orçamentos. */
