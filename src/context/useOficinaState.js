@@ -49,7 +49,31 @@ export function useOficinaState() {
 
     // A API é a fonte da verdade: listas vazias são estados válidos.
     if (mechanicsResult.status === "fulfilled") {
-      const list = (Array.isArray(mechanicsResult.value) ? mechanicsResult.value : []).map(mapMecanico);
+      let list = (Array.isArray(mechanicsResult.value) ? mechanicsResult.value : []).map(mapMecanico);
+
+      // O endpoint /mecanicos pode não expor a comissão em versões antigas do
+      // backend. Complementa com /usuarios (disponível para administradores)
+      // para que a comissão do mecânico seja usada no relatório de OS.
+      if (!isDemo()) {
+        try {
+          const usuarios = await api.usuarios.list();
+          const comissaoPorId = new Map(
+            (Array.isArray(usuarios) ? usuarios : []).map((u) => [
+              String(u.id),
+              Number(u.comissaoPercentual ?? u.commission ?? 0),
+            ]),
+          );
+          list = list.map((mechanic) => ({
+            ...mechanic,
+            commission: comissaoPorId.has(String(mechanic.id))
+              ? comissaoPorId.get(String(mechanic.id))
+              : mechanic.commission ?? 0,
+          }));
+        } catch {
+          // Sem permissão ou falha de rede: mantém a comissão já disponível.
+        }
+      }
+
       setMechanics(list);
       setMechanicsList(list);
     }
