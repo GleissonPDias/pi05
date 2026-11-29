@@ -77,6 +77,7 @@ export function memberToValues(member) {
     specialties: member.specialties,
     lead: member.lead,
     executesOrders: member.executesOrders,
+    commission: Number(member.commission ?? 0),
     password: "",
     profile: member.profile ?? "FUNCIONARIO",
     permissions: Array.isArray(member.permissions) ? member.permissions : [],
