@@ -17,7 +17,7 @@ import WeeklyFinanceCard from "./components/WeeklyFinanceCard";
 
 function useDynamicDashboard(period = "today") {
   const { isDemo: demoMode, isAdmin } = useAuth();
-  const weeklyFinance = useWeeklyFinance(!demoMode && isAdmin, period === "today" ? 1 : period === "month" ? 30 : 7);
+  const weeklyFinance = useWeeklyFinance(isAdmin, period === "today" ? 1 : period === "month" ? 30 : 7);
   const { orders } = useOrdens();
   const { quotes } = useOrcamentos();
   const { vehicles } = useVeiculos();
@@ -25,7 +25,7 @@ function useDynamicDashboard(period = "today") {
 
   return useMemo(() => {
     if (demoMode) {
-      return dashboardMock;
+      return { ...dashboardMock, weeklyFinance };
     }
 
     const clientMap = new Map(clients.map((c) => [String(c.id), c]));

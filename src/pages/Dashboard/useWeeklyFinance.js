@@ -1,13 +1,22 @@
 import { useEffect, useState } from "react";
-import { api } from "../../services/api";
+import { api, isDemo } from "../../services/api";
+import { demoApi } from "../../services/demoStore";
 import { toISODate } from "../../utils/dates";
 
 const DAY_NAMES = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
+const asList = (data) => (Array.isArray(data) ? data : data?.content ?? []);
+
 /** Data de referência de um lançamento pago: `pagoEm` ou, na falta, o vencimento. */
 function paidKey(item) {
-  if (item.pagoEm) return toISODate(new Date(item.pagoEm));
-  return item.vencimento ?? null;
+  if (item.pagoEm) {
+    const value = String(item.pagoEm);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    const date = new Date(value);
+    if (!Number.isNaN(date.getTime())) return toISODate(date);
+  }
+  if (item.vencimento) return String(item.vencimento).slice(0, 10);
+  return null;
 }
 
 /**
@@ -73,12 +82,16 @@ export function useWeeklyFinance(enabled, days = 7) {
     let active = true;
     queueMicrotask(async () => {
       try {
-        const [pagamentos, despesas] = await Promise.all([api.pagamentos.list(), api.despesas.list()]);
+        const source = isDemo() ? demoApi : api;
+        const [pagamentos, despesas] = await Promise.all([
+          source.pagamentos.list({ size: 200 }),
+          source.despesas.list({ size: 200 }),
+        ]);
         if (active) {
           setFinance(
             buildWeeklyFinance(
-              Array.isArray(pagamentos) ? pagamentos : [],
-              Array.isArray(despesas) ? despesas : [],
+              asList(pagamentos),
+              asList(despesas),
               new Date(),
               days,
             ),

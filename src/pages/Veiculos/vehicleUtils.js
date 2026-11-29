@@ -68,6 +68,12 @@ const colorKeywords = [
   ["bege", "#d6c3a1"],
   ["marrom", "#78350f"],
   ["dourado", "#ca8a04"],
+  ["roxo", "#9333ea"],
+  ["roxa", "#9333ea"],
+  ["violeta", "#7c3aed"],
+  ["lilas", "#c084fc"],
+  ["magenta", "#d946ef"],
+  ["rosa", "#ec4899"],
 ];
 
 /** Cor aproximada para o círculo ao lado do nome da cor ("Preto Ninja" -> preto). */
