@@ -364,11 +364,11 @@ export const CSV_HEADERS = [
 
 export function toCsvRows(orders) {
   const money = (value) => value.toFixed(2).replace(".", ",");
-  return orders.map((order) => {
+  return orders.map((order, index) => {
     const totals = orderTotals(order);
     const mechanic = getMechanic(order.mechanicId);
     const commissionPercent = Number(mechanic?.commission ?? 0);
-    const commissionTotal = totals.total * commissionPercent / 100;
+    const rowNumber = index + 2; // linha 1 é o cabeçalho
     return [
       order.number,
       formatDateTimeShort(order.openedAt),
@@ -386,7 +386,7 @@ export function toCsvRows(orders) {
       money(totals.discount),
       money(totals.total),
       commissionPercent,
-      money(commissionTotal),
+      `=O${rowNumber}*P${rowNumber}/100`,
     ];
   });
 }
