@@ -133,7 +133,12 @@ function Login() {
     setSubmitting(false);
 
     if (!result.ok) {
-      setError(result.error?.message || "Não foi possível entrar. Confira o e-mail e a senha e tente novamente.");
+      const message = result.error?.message || "";
+      if (message.toLowerCase().includes("credenciais inv")) {
+        setError("Credenciais inválidas. Verifique o e-mail e a senha.");
+      } else {
+        setError(message || "Não foi possível entrar. Confira o e-mail e a senha e tente novamente.");
+      }
       return;
     }
     rememberEmail(remember ? email.trim() : "");
